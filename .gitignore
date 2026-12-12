@@ -1,0 +1,10 @@
+@"
+server/target/
+*.jar
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.env
+"@ | Out-File -Encoding utf8 .gitignore
