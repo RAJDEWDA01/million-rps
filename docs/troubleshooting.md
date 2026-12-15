@@ -44,3 +44,9 @@ cluster, along with root causes, fixes, and prevention checklists.
 
 ## 5. 14–22 Second Latency Spikes When 2 of 3 Backends Were Stopped
 * **Symptom:** Stopping `backend2` and `backend3` produced `0.00
+
+
+## 6. `502 Bad Gateway` After Restarting Backend Containers in Docker Compose
+* **Symptom:** `curl.exe -i http://localhost/async` returned `502 Bad Gateway` immediately after `docker compose up -d` brought stopped backends back online.
+* **Root Cause:** Nginx resolves upstream hostnames (`backend1–3`) into internal Docker IPs once at startup and caches them. Restarted backend containers received new internal IPs while the long-running Nginx container still forwarded traffic to the stale IPs.
+* **Fix:** Start all backends first, then run `docker compose restart load-balancer` so Nginx flushes its cached IPs and resolves the new container addresses.

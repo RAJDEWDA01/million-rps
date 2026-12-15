@@ -50,3 +50,5 @@ Moving off a single laptop onto dedicated Linux servers (using a production HTTP
 | Redis Cluster | 10 primary shards + 10 replicas (20 nodes, ~100K ops/sec per shard) |
 | Kafka Cluster | 12–15 brokers with Replication Factor 3 |
 | External Bandwidth | ~4 Gbps minimum (`1M req/s × 500 bytes × 8 bits`), 10–20 Gbps provisioned |
+
+| **V30A** | **Fast Failover (`1s` timeout + `max_fails=2 fail_timeout=15s`, 2 of 3 backends stopped)** | **100 VUs, 10s** | **1,609** | **51.88ms** | **85.79ms** | **2.11s** | **0.00%** |
